@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Parser</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        form {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input[type=file] {
+            padding: 10px;
+            border: 2px dashed #4CAF50;
+            border-radius: 10px;
+            background: #f9fff9;
+            width: 80%;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        button {
+            background: linear-gradient(90deg, #4CAF50, #2e8b57);
+            color: white;
+            font-size: 16px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #2e8b57, #4CAF50);
+            transform: scale(1.05);
+        }
+        .card {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border-left: 5px solid #4CAF50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #444;
+        }
+        .card p {
+            font-size: 15px;
+            margin: 8px 0;
+            color: #555;
+        }
+        .highlight {
+            color: #2e8b57;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📄 Resume Parser</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="resume" accept=".pdf,.docx" required>
+            <br>
+            <button type="submit">Upload & Parse</button>
+        </form>
+
+        {% if candidate %}
+        <div class="card">
+            <h3>✅ Extracted Information</h3>
+            <p><b>Name:</b> <span class="highlight">{{ candidate.name }}</span></p>
+            <p><b>Email:</b> <span class="highlight">{{ candidate.email }}</span></p>
+            <p><b>Skills:</b> <span class="highlight">{{ candidate.skills }}</span></p>
+            <p><b>Education:</b> <span class="highlight">{{ candidate.education }}</span></p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
